@@ -1,76 +1,59 @@
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import jwt from "jsonwebtoken";
+import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/actions/logout";
 
-const JWT_SECRET = process.env.JWT_SECRET ?? "dev-secret-key";
-
-type TokenPayload = {
-  id: number;
-  name: string;
-  email: string;
-};
-
 export default async function DashboardPage() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
+  const user = await getCurrentUser();
 
-  if (!token) {
+  if (!user) {
     redirect("/login");
   }
 
-  try {
-    const user = jwt.verify(token, JWT_SECRET) as TokenPayload;
+  return (
+    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.16),_transparent_50%)] px-4 py-16">
+      <div className="mx-auto flex max-w-5xl flex-col gap-8 rounded-[2rem] border border-slate-200/70 bg-white/80 p-6 shadow-2xl shadow-slate-200/70 backdrop-blur sm:p-10">
+        <div className="space-y-3 text-center sm:text-left">
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-indigo-700">
+            Dashboard
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            Welcome back, {user.name}
+          </h1>
+          <p className="text-base text-slate-600">{user.email}</p>
+        </div>
 
-    return (
-      <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.16),_transparent_45%)] px-4 py-16">
-        <div className="mx-auto flex max-w-5xl flex-col gap-6 rounded-[2rem] border border-slate-200/70 bg-white/80 p-8 shadow-2xl shadow-slate-200/70 backdrop-blur sm:p-10">
-          <div className="flex flex-col gap-4 rounded-3xl bg-slate-950 p-8 text-slate-100 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-sm uppercase tracking-[0.35em] text-slate-400">
-                Dashboard
-              </p>
-              <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-                Welcome back, {user.name}
-              </h1>
-              <p className="mt-2 text-slate-300">{user.email}</p>
-            </div>
-
-            <form action={logoutAction}>
-              <button
-                type="submit"
-                className="rounded-full border border-slate-700 bg-white/10 px-4 py-2 font-medium text-white transition hover:bg-white/20"
-              >
-                Log out
-              </button>
-            </form>
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="rounded-3xl bg-slate-950 p-8 text-slate-100">
+            <p className="text-sm uppercase tracking-[0.35em] text-slate-400">
+              Your Dashboard
+            </p>
+            <p className="mt-4 text-2xl font-semibold leading-tight">
+              You are securely signed in with JWT cookie authentication.
+            </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-500">
-                Account
-              </p>
-              <p className="mt-3 text-xl font-semibold text-slate-900">{user.name}</p>
-              <p className="mt-2 text-slate-600">{user.email}</p>
-            </div>
-
-            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-500">
-                Session
-              </p>
-              <p className="mt-3 text-xl font-semibold text-slate-900">
-                You&apos;re signed in securely.
-              </p>
-              <p className="mt-2 text-slate-600">
-                Your auth state is protected by a signed JWT cookie.
-              </p>
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="space-y-4">
+              <div>
+                <p className="text-sm font-medium text-slate-700">Name</p>
+                <p className="mt-1 text-lg font-semibold text-slate-900">{user.name}</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-slate-700">Email</p>
+                <p className="mt-1 text-lg font-semibold text-slate-900">{user.email}</p>
+              </div>
+              <form action={logoutAction}>
+                <button
+                  type="submit"
+                  className="w-full rounded-2xl bg-slate-950 px-4 py-3 font-semibold text-white transition hover:bg-slate-800"
+                >
+                  Log out
+                </button>
+              </form>
             </div>
           </div>
         </div>
-      </main>
-    );
-  } catch {
-    redirect("/login");
-  }
+      </div>
+    </main>
+  );
 }

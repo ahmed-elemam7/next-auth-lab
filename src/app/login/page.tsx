@@ -43,7 +43,7 @@ export default function LoginPage() {
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
             <form action={formAction} className="space-y-5">
               <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium text-slate-700">
+                <label htmlFor="email" className="text-sm font-medium text-black">
                   Email
                 </label>
                 <input
@@ -51,13 +51,13 @@ export default function LoginPage() {
                   type="email"
                   name="email"
                   placeholder="you@example.com"
-                  className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+                  className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-black outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="password" className="text-sm font-medium text-slate-700">
+                <label htmlFor="password" className="text-sm font-medium text-black">
                   Password
                 </label>
                 <input
@@ -65,7 +65,7 @@ export default function LoginPage() {
                   type="password"
                   name="password"
                   placeholder="••••••••"
-                  className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+                  className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-black outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
                   required
                 />
               </div>
